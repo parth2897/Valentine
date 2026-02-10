@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      color: white;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 90%;
+      max-width: 500px;
+      height: 220px;
+      margin: 0 auto;
+      border-radius: 20px;
+    }
+
+    button {
+      position: absolute;
+      padding: 15px 35px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    #yesBtn {
+      background-color: #ffeb3b;
+      color: #e91e63;
+      left: 50%;
+      top: 60%;
+      transform: translateX(-50%);
+    }
+
+    #noBtn {
+      background-color: #ffffff;
+      color: #e91e63;
+      left: 65%;
+      top: 60%;
+    }
+
+    .final {
+      display: none;
+    }
+
+    .final h1 {
+      font-size: 3.2rem;
+    }
+
+    .final p {
+      font-size: 1.4rem;
+      margin-top: 15px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIRST SCREEN -->
+  <div class="container" id="main">
+    <h1>Tanu,Will you be my Valentine? 💘</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes ❤️</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div class="container final" id="final">
+    <h1>It’s a date! 💖</h1>
+    <p>
+      I knew you’d say yes 😉<br>
+      Get ready for laughter, surprises,<br>
+      and a lot of love 💕
+    </p>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const main = document.getElementById("main");
+    const final = document.getElementById("final");
+    const container = document.querySelector(".buttons");
+
+    let yesScale = 1;
+
+    noBtn.addEventListener("mouseenter", () => {
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = containerRect.width - btnRect.width;
+      const maxY = containerRect.height - btnRect.height;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+
+      yesScale += 0.15;
+      yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      main.style.display = "none";
+      final.style.display = "block";
+    });
+  </script>
+
+</body>
+</html>
